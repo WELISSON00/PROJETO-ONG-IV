@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONG AVANÇA - Projetos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body data-theme="dark">
+<header class="site-header" role="banner">
+  <div class="container nav-wrapper">
+
+    <a class="logo" href="index.html">ONG AVANÇA<span class="accent">.</span></a>
+
+    <button id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <nav id="siteNav" class="site-nav" role="navigation" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html" class="active">Projetos</a></li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions" role="region" aria-label="Ações do cabeçalho">
+      <button id="toggleTheme" class="theme-btn" aria-pressed="true" aria-label="Alternar tema">☀️</button>
+      <button id="contrastBtn" class="theme-btn" aria-pressed="false" aria-label="Ativar alto contraste">🔆</button>
+    </div>
+
+  </div>
+</header>
+
+<main class="container projects-section" role="main" aria-labelledby="projects-title">
+  <h1 id="projects-title">Projetos Sociais</h1>
+
+  <p class="lead">
+    Abaixo estão projetos atuais que você pode apoiar ou participar como voluntário.
+  </p>
+
+  <!-- GRID preenchido via JavaScript -->
+  <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-grid">
+
+    <div>
+      <h4>ONG AVANÇA</h4>
+      <p>Av. Guapira, 59 — Centro, São Paulo — SP<br>CEP 01001-000</p>
+    </div>
+
+    <div>
+      <h4>Contato</h4>
+      <p>contato@ongavanca.org<br>(11) 1234-5678</p>
+    </div>
+
+    <div>
+      <h4>Siga</h4>
+      <p><a href="#" aria-label="Instagram da ONG">Instagram</a> • <a href="#" aria-label="Facebook da ONG">Facebook</a></p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <small>© 2025 ONG AVANÇA — Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+<!-- ==== SCRIPT EXCLUSIVO DOS PROJETOS ==== -->
+<script>
+const projetos = [
+  {
+    titulo: "Educação Solidária",
+    desc: "Apoio pedagógico e cursos profissionalizantes.",
+    img: "img/library.jpg"
+  },
+  {
+    titulo: "Alimentando Esperanças",
+    desc: "Entrega de cestas básicas e refeições semanais.",
+    img: "img/january-2020.jpg"
+  },
+  {
+    titulo: "Saúde Para Todos",
+    desc: "Atendimentos médicos gratuitos em comunidades.",
+    img: "img/injecting-heart.jpg"
+  },
+  {
+    titulo: "Esporte e Vida",
+    desc: "Atividades esportivas para crianças e adolescentes.",
+    img: "img/9063.jpg"
+  },
+  {
+    titulo: "Arte na Comunidade",
+    desc: "Pintura, música e teatro para jovens talentos.",
+    img: "img/122902.jpg"
+  }
+];
+
+function renderProjetos() {
+  const grid = document.getElementById("projects-grid");
+  if (!grid) return;
+
+  grid.innerHTML = projetos.map(p => `
+    <article class="project-card" tabindex="0">
+      <img src="${p.img}" alt="${p.titulo} — ${p.desc}">
+      <div class="card-body">
+        <h3>${p.titulo}</h3>
+        <p>${p.desc}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", renderProjetos);
+</script>
+
+</body>
+</html>

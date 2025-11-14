@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONG AVANÇA - Início</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body data-theme="dark">
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <div class="container nav-wrapper">
+
+    <!-- Logo -->
+    <a class="logo" href="index.html">ONG AVANÇA<span class="accent">.</span></a>
+
+    <!-- Botão mobile -->
+    <button id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <!-- Navegação -->
+    <nav id="siteNav" class="site-nav" role="navigation" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html" class="active">Início</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+    </nav>
+
+    <!-- Botão tema -->
+    <div class="header-actions" role="region" aria-label="Ações do cabeçalho">
+      <button id="toggleTheme" class="theme-btn" aria-pressed="true" aria-label="Alternar tema">☀️</button>
+      <button id="contrastBtn" class="theme-btn" aria-pressed="false" aria-label="Ativar alto contraste">🔆</button>
+    </div>
+
+  </div>
+</header>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<main id="mainContent" role="main">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+
+      <!-- Texto -->
+      <div class="hero-text">
+        <h1 id="hero-heading">Avançando juntos. <span>transformando vidas.</span></h1>
+        <p class="lead">
+          Projetos sociais, doações e voluntariado — criamos oportunidades onde mais precisa.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="cadastro.html">Quero Ajudar</a>
+          <a class="btn btn-outline" href="projetos.html">Ver Projetos</a>
+        </div>
+
+        <div style="margin-top:18px" id="recent-cards" aria-live="polite"></div>
+      </div>
+
+      <!-- Card da direita -->
+      <div class="hero-card" aria-hidden="false">
+        <img src="img/people-show.jpg" alt="Voluntários em ação distribuindo cestas" />
+        <div class="stat-row" aria-hidden="true">
+          <div class="stat">
+            <strong>+500</strong>
+            <span>Voluntários</span>
+          </div>
+          <div class="stat">
+            <strong>+5.500</strong>
+            <span>Atendimentos</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="features container" aria-label="Áreas de atuação">
+    <div class="feature-card" tabindex="0">
+      <h3>Educação</h3>
+      <p>Apoio pedagógico e cursos profissionalizantes.</p>
+    </div>
+    <div class="feature-card" tabindex="0">
+      <h3>Alimentação</h3>
+      <p>Distribuição de cestas e refeições semanais.</p>
+    </div>
+    <div class="feature-card" tabindex="0">
+      <h3>Saúde</h3>
+      <p>Atendimentos gratuitos em comunidades.</p>
+    </div>
+  </section>
+
+  <section class="highlight container" aria-labelledby="projects-heading">
+    <div class="highlight-left">
+      <h2 id="projects-heading">Projetos em Destaque</h2>
+      <p>Conheça alguns projetos que estão mudando vidas agora mesmo.</p>
+      <a class="btn btn-primary" href="projetos.html">Ver Todos</a>
+    </div>
+
+    <div class="highlight-right projects-preview" aria-hidden="false">
+      <article class="preview-card">
+        <img src="img/library.jpg" alt="Crianças estudando em biblioteca comunitária">
+        <h4>Educação Solidária</h4>
+      </article>
+
+      <article class="preview-card">
+        <img src="img/january-2020.jpg" alt="Distribuição de alimentos em comunidade">
+        <h4>Alimentando Esperanças</h4>
+      </article>
+
+      <article class="preview-card">
+        <img src="img/injecting-heart.jpg" alt="Atendimento de saúde comunitária">
+        <h4>Saúde para Todos</h4>
+      </article>
+    </div>
+  </section>
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-grid">
+
+    <div>
+      <h4>ONG AVANÇA</h4>
+      <p>Av. Guapira, 59 — Centro, São Paulo — SP<br>CEP 01001-000</p>
+    </div>
+
+    <div>
+      <h4>Contato</h4>
+      <p>contato@ongavanca.org<br>(11) 1234-5678</p>
+    </div>
+
+    <div>
+      <h4>Siga</h4>
+      <p><a href="#" aria-label="Instagram da ONG">Instagram</a> • <a href="#" aria-label="Facebook da ONG">Facebook</a></p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <small>© 2025 ONG AVANÇA — Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+
+<!-- SCRIPTS -->
+<script src="js/script.js"></script>
+
+<script>
+// Render cards recentes dinamicamente
+(function(){
+  const projects = [
+    {title:'Educação Solidária', desc:'Apoio pedagógico e cursos profissionalizantes'},
+    {title:'Alimentando Esperanças', desc:'Distribuição de cestas básicas e refeições semanais'}
+  ];
+
+  const recent = document.getElementById('recent-cards');
+  if (recent) {
+    recent.innerHTML = projects.map(
+      p => `<div class="panel-card" tabindex="0"><h4>${p.title}</h4><small>${p.desc}</small></div>`
+    ).join('');
+  }
+})();
+</script>
+
+</body>
+</html>
